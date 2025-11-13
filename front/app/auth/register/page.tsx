@@ -1,7 +1,7 @@
 import RegisterForm from "@/app/components/RegisterForm/RegisterForm";
 
 
-export default function Register(){
+export default function register(){
     return (
         <div className="min-h-screen flex flex-col justify-center items-center bg-gradient-to-b from-[#f5f8f3] to-[#e9f0ea] px-4 py-10">
             <div className="max-w-md w-full text-center mb-8">

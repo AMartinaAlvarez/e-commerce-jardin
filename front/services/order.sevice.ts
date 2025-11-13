@@ -2,7 +2,7 @@ const APIURL = process.env.NEXT_PUBLIC_API_URL;
 
 export const createOrder = async (idProducts: number[], token: string) => {
   try {
-     console.log("Creating order with products:", idProducts, "and token:", token)
+    console.log("Creating order with products:", idProducts, "and token:", token)
     const response = await fetch(`${APIURL}/orders`, {
       method: "POST",
       headers: {
@@ -26,8 +26,7 @@ export const createOrder = async (idProducts: number[], token: string) => {
   }
 };
 
-
-    export const getAllOrders = async (token: string) => {
+export const getAllOrders = async (token: string) => {
   try {
     const response = await fetch(`${APIURL}/users/orders`, {
       method: "GET",

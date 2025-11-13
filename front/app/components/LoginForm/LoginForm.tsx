@@ -1,28 +1,38 @@
 "use client";
-import {  useFormik } from "formik";
-import { LoginFormValuesInterface, loginInitialValues, loginValidationSchema } from "./LoginValidate";
+
+import { useFormik } from "formik";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  LoginFormValuesInterface,
+  loginInitialValues,
+  loginValidationSchema,
+} from "./LoginValidate";
 import { loginUser } from "@/services/user.service";
 import { useAuth } from "@/context/AuthContext";
 
 export default function LoginForm() {
-  const {setDataUser} = useAuth();
+  const { setDataUser } = useAuth();
+  const router = useRouter();
 
-  const formik = useFormik <LoginFormValuesInterface> ({
+  const formik = useFormik<LoginFormValuesInterface>({
     initialValues: loginInitialValues,
     validationSchema: loginValidationSchema,
     onSubmit: async (values) => {
-     const response = await loginUser (values)
-     setDataUser (response);
-    console.log('Estos son mis inputs', response)
-    }
-  })
+      const response = await loginUser(values);
+      setDataUser(response);
+      console.log("Estos son mis inputs", response);
+      router.push("/home");
+    },
+  });
+
   return (
-    <div className="bg-white rounded-2xl shadow-md p-10 w-[380px] flex flex-col">
+    <div className="bg-white rounded-2xl shadow-md p-10 w-[380px] flex flex-col items-center">
       <h2 className="text-2xl font-semibold text-darkgreen mb-6 text-center">
         Iniciar Sesión
       </h2>
 
-      <form className="flex flex-col gap-5" onSubmit={formik.handleSubmit}>
+      <form className="flex flex-col gap-5 w-full" onSubmit={formik.handleSubmit}>
         <div className="flex flex-col">
           <label
             htmlFor="email"
@@ -38,8 +48,11 @@ export default function LoginForm() {
             placeholder="tuemail@ejemplo.com"
             className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-darkgreen"
           />
-           {formik.errors.email && (<p>{formik.errors.email}</p>)}
+          {formik.errors.email && (
+            <p className="text-sm text-red-500 mt-1">{formik.errors.email}</p>
+          )}
         </div>
+
         <div className="flex flex-col">
           <label
             htmlFor="password"
@@ -55,7 +68,9 @@ export default function LoginForm() {
             placeholder="••••••••"
             className="border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:border-darkgreen"
           />
-          {formik.errors.password && (<p>{formik.errors.password}</p>)}
+          {formik.errors.password && (
+            <p className="text-sm text-red-500 mt-1">{formik.errors.password}</p>
+          )}
         </div>
 
         <button
@@ -65,6 +80,16 @@ export default function LoginForm() {
           Iniciar Sesión
         </button>
       </form>
+
+      <p className="text-gray-600 text-sm mt-6">
+        ¿No tenés cuenta?{" "}
+        <Link
+          href="/auth/register"
+          className="text-darkgreen font-semibold hover:underline"
+        >
+          Registrate
+        </Link>
+      </p>
     </div>
   );
 }

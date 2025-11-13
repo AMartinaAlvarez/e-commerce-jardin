@@ -1,6 +1,7 @@
 
 import { IProduct } from "@/types/types";
 import { AddCartButton } from "../AddCardButtom";
+import Link from "next/link";
 
 interface CardProps {
   product: IProduct;
@@ -28,6 +29,12 @@ function ProductCard({ product }: CardProps) {
             ${product.price}
           </p>
           <AddCartButton product={product} />
+           <Link
+          href={`/product/${product.id}`}
+          className="bg-darkgreen text-white font-semibold py-2 rounded-xl mt-4 text-center hover:bg-[#2f4736] transition"
+        >
+          Ver más
+        </Link>
         </div>
       </div>
     </div>

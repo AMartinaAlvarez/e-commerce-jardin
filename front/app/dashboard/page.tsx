@@ -1,10 +1,10 @@
 "use client";
 
-import { getAllOrders } from "@/services/orders.service";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { Order } from "@/interface/orderInterface";
+import { getAllOrders } from "@/services/order.sevice";
 
 export default function Dashboard() {
   const { dataUser } = useAuth();

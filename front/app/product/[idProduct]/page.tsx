@@ -1,5 +1,6 @@
 
 import { AddCartButton } from "@/app/components/AddCardButtom"
+import { mockProducts } from "../../../helpers/mockProducts"
 import { getProductById } from "@/services/products.service"
 import { IProduct } from "@/types/types"
 import { notFound } from "next/navigation"

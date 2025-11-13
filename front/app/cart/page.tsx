@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { createOrder } from "@/services/orders.service";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/context/AuthContext";
 import { useCart } from "@/context/CartContext";
+import { createOrder } from "@/services/order.sevice";
+
 
 export default function CartPage() {
   const router = useRouter();
