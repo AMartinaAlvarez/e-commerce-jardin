@@ -9,10 +9,20 @@ const validateOrderFields = (
   next: NextFunction
 ) => {
   const { products } = req.body;
-  if (!products.length)
-    next(new ClientError("Order must have an array of products"));
-  if (!products || products.length === 0)
+  console.log("Validating order fields:", { products });
+  
+  if (!products) {
+    return next(new ClientError("Products array is required"));
+  }
+  
+  if (!Array.isArray(products)) {
+    return next(new ClientError("Products must be an array"));
+  }
+  
+  if (products.length === 0) {
     return next(new ClientError("Order must have at least one item"));
+  }
+  
   next();
 };
 
@@ -22,15 +32,25 @@ const validateItemsExist = async (
   next: NextFunction
 ) => {
   const { products } = req.body;
+  console.log("Validating products exist:", products);
 
-  for await (const itemId of products) {
-    const exists = await checkProductExists(itemId);
-    if (!exists)
-      return next(
-        new ClientError("One or more items do not exist in the database")
-      );
+  try {
+    for (const itemId of products) {
+      console.log("Checking product ID:", itemId);
+      const exists = await checkProductExists(itemId);
+      if (!exists) {
+        console.log("Product not found:", itemId);
+        return next(
+          new ClientError(`Product with ID ${itemId} does not exist in the database`)
+        );
+      }
+    }
+    console.log("All products validated successfully");
+    next();
+  } catch (error) {
+    console.error("Error validating products:", error);
+    return next(new ClientError("Error validating products"));
   }
-  next();
 };
 
 export default [validateOrderFields, validateItemsExist];
