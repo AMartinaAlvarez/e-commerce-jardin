@@ -4,7 +4,7 @@ import FeatureCard from "./FeaturedCard";
 export default function WhyChooseUs() {
   return (
     <section className="py-20 text-center">
-      <h2 className="text-3xl md:text-4xl font-extrabold text-[var(--color-darkgreen)] mb-6">
+      <h2 className="text-3xl md:text-4xl font-extrabold text-darkgreen mb-6">
         Por qué elegirnos
       </h2>
       <p className="max-w-xl mx-auto text-gray-700 mb-12">

@@ -12,7 +12,7 @@ export default function HeroSection() {
           Descubre una selección única de plantas y herramientas para dar vida a tu hogar y jardín.
         </p>
         <button
-          className="bg-[var(--color-orange)] hover:bg-[var(--color-orange2)] text-white px-6 py-3 rounded-full font-semibold transition-colors"
+          className="bg-orange hover:bg-orange2 text-white px-6 py-3 rounded-full font-semibold transition-colors"
         >
           Explorar Productos
         </button>

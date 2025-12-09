@@ -5,12 +5,14 @@ import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
 import { Order } from "@/interface/orderInterface";
 import { getAllOrders } from "@/services/order.sevice";
+import { useRouter } from "next/navigation";
 
 export default function Dashboard() {
   const { dataUser } = useAuth();
   const [orders, setOrders] = useState<Order[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     const fetchOrders = async () => {
@@ -24,7 +26,6 @@ export default function Dashboard() {
 
       try {
         const response = await getAllOrders(dataUser.token);
-        console.log("Orders response:", response); // Temporal para debug
         setOrders(response);
       } catch (err) {
         console.error("Error al obtener órdenes:", err);
@@ -34,8 +35,16 @@ export default function Dashboard() {
       }
     };
 
+
+
     fetchOrders();
   }, [dataUser?.token]);
+
+  useEffect (() => {
+    if (!dataUser) {
+      router.push("/home")
+    }
+  }) 
 
   const totalOrders = orders.length;
   const completedOrders = orders.filter((o) => o.status === "completed").length;
@@ -61,18 +70,7 @@ export default function Dashboard() {
             </h3>
             <p className="text-2xl font-bold text-darkgreen">{totalOrders}</p>
           </div>
-          <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 text-center shadow-sm">
-            <h3 className="text-lg font-semibold text-gray-700 mb-1">
-              Completadas
-            </h3>
-            <p className="text-2xl font-bold text-green-600">{completedOrders}</p>
-          </div>
-          <div className="bg-gray-50 border border-gray-200 rounded-xl p-6 text-center shadow-sm">
-            <h3 className="text-lg font-semibold text-gray-700 mb-1">
-              Pendientes
-            </h3>
-            <p className="text-2xl font-bold text-yellow-600">{pendingOrders}</p>
-          </div>
+
         </div>
 
         {isLoading && (

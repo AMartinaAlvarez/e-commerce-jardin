@@ -4,8 +4,12 @@ import { PATHZROUTHES } from "@/helpers/pathRoutes";
 import { link } from "fs";
 import Link from "next/link";
 
+
+
 export default function Navbar() {
   const {dataUser, logout} = useAuth();
+ 
+  
   return (
     <nav className="flex justify-between items-center bg-darkgreen px-8 py-4 shadow-sm gap-6">
       <h1 className="text-3xl font-bold text-white whitespace-nowrap">

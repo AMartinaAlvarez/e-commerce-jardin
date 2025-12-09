@@ -86,7 +86,6 @@ export default function CartPage() {
     router.push("/");
   };
 
-  // Hace que la alerta desaparezca sola después de 4 segundos
   useEffect(() => {
     if (alertInfo) {
       const timer = setTimeout(() => setAlertInfo(null), 4000);
